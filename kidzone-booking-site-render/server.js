@@ -23,6 +23,8 @@ app.use(helmet({
     directives: {
       "img-src": ["'self'", "data:"],
       "script-src": ["'self'"],
+      "font-src": ["'self'", "https://fonts.gstatic.com"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       "style-src": ["'self'", "'unsafe-inline'"],
       "connect-src": ["'self'"]
     }
@@ -33,7 +35,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Static files
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, "public")));
 
 // Health check
 app.get("/health", (req, res) => res.json({ ok: true, at: new Date().toISOString() }));
@@ -83,12 +85,14 @@ app.post("/api/book", async (req, res) => {
     `;
 
     // send to owner
-    await resend.emails.send({
+    const ownerResult = await resend.emails.send({
       from: fromAddr,
       to: [toOwner],
       subject,
+      replyTo: data.email,
       html
     });
+    console.log('Owner email sent:', ownerResult?.id || ownerResult);
 
     // confirmation to customer (best-effort)
     try {
@@ -96,6 +100,7 @@ app.post("/api/book", async (req, res) => {
         from: fromAddr,
         to: [data.email],
         subject: `Your ${SITE_NAME} booking request: ${data.service} on ${data.date} ${data.time}`,
+        replyTo: toOwner,
         html: `
           <div style="font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:640px;margin:auto">
             <h2>Thanks, ${data.name}!</h2>
@@ -116,14 +121,18 @@ app.post("/api/book", async (req, res) => {
     if (err?.issues) {
       return res.status(400).json({ ok: false, error: "Validation failed", details: err.issues });
     }
-    console.error(err);
-    res.status(500).json({ ok: false, error: "Server error" });
+    console.error('Booking error:', err?.message || err);
+    res.status(500).json({ ok: false, error: err?.message || "Server error" });
   }
 });
 
 // Fallback to index.html (single-page style routing)
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
+  res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
 app.listen(PORT, () => {

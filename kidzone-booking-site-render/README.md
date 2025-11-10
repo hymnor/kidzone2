@@ -33,7 +33,7 @@ npm start
 
 ## How it works
 
-- Frontend: simple HTML/CSS/JS with a booking form.
+- Frontend: simple HTML/CSS/JS in `/public` with a booking form.
 - Backend: Express endpoint `/api/book` validates inputs (zod) and sends two emails via Resend:
   1. One to you (`MAIL_TO`) with full details
   2. One to the customer as a receipt (best-effort)
