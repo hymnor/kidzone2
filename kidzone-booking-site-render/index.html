@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KidZone KW — Book Fun & Classes</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo">KZ</div>
+      <div>
+        <h1>KidZone KW</h1>
+        <p>Escape Room • Swimming • Piano</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h2>Fun, skills, and memorable experiences for kids.</h2>
+        <p>Choose an activity and book your spot in under a minute.</p>
+        <a class="btn" href="#booking">Book now</a>
+      </div>
+      <img src="hero.svg" alt="KidZone activities" />
+    </div>
+  </section>
+
+  <section id="services" class="container cards">
+    <article class="card">
+      <h3>Escape Room</h3>
+      <p>Team up to solve puzzles in our kid-friendly escape adventure.</p>
+      <ul>
+        <li>60-minute sessions</li>
+        <li>Groups of 2–8</li>
+        <li>Beginner & intermediate rooms</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Swimming Classes</h3>
+      <p>Confidence in the water with certified coaches in small groups.</p>
+      <ul>
+        <li>All levels (4+ years)</li>
+        <li>Indoor heated pool</li>
+        <li>Trial class available</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Piano Classes</h3>
+      <p>From first notes to grade exams—progress with joy.</p>
+      <ul>
+        <li>1:1 or small groups</li>
+        <li>Friendly, qualified tutors</li>
+        <li>Free assessment</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="booking" class="container booking">
+    <h2>Book a Session</h2>
+    <form id="bookingForm" novalidate>
+      <div class="grid">
+        <label>
+          <span>Service</span>
+          <select name="service" required>
+            <option>Escape Room</option>
+            <option>Swimming Classes</option>
+            <option>Piano Classes</option>
+          </select>
+        </label>
+        <label>
+          <span>Your name</span>
+          <input type="text" name="name" required minlength="2" placeholder="Jane Doe"/>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" required placeholder="jane@email.com"/>
+        </label>
+        <label>
+          <span>Phone</span>
+          <input type="tel" name="phone" required placeholder="+965 5555 5555"/>
+        </label>
+        <label>
+          <span>Date</span>
+          <input type="date" name="date" required/>
+        </label>
+        <label>
+          <span>Time</span>
+          <input type="time" name="time" required/>
+        </label>
+        <label>
+          <span>Attendees</span>
+          <input type="number" name="attendees" min="1" max="20" value="1" required/>
+        </label>
+      </div>
+      <label class="full">
+        <span>Notes (optional)</span>
+        <textarea name="notes" rows="4" placeholder="Allergies, age range, special requests…"></textarea>
+      </label>
+      <button class="btn" type="submit">Submit booking</button>
+      <p id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="faq" class="container faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Do I get a confirmation?</summary>
+      <p>Yes. You'll receive an email right away, and our team will follow up to confirm the exact schedule.</p>
+    </details>
+    <details>
+      <summary>Can I reschedule?</summary>
+      <p>Absolutely—just reply to the confirmation email at least 24 hours before your time slot.</p>
+    </details>
+    <details>
+      <summary>What ages can join?</summary>
+      <p>Escape Room: 6+ (with adult). Swimming: 4+. Piano: 5+.</p>
+    </details>
+  </section>
+
+  <section id="contact" class="container contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:owner@example.com">owner@example.com</a></p>
+    <p>Phone: +965 •••• ••••</p>
+  </section>
+
+  <footer class="container footer">
+    <small>© <span id="year"></span> KidZone KW • All rights reserved.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
