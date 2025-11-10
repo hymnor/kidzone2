@@ -4,7 +4,7 @@ import { fileURLToPath } from "url";
 import helmet from "helmet";
 import morgan from "morgan";
 import dotenv from "dotenv";
-import { Resend } from "@resend/node";
+import { Resend } from "resend";
 import { z } from "zod";
 
 dotenv.config();
